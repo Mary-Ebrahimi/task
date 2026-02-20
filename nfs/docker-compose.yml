@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  nfs-server:
+    image: webera/nfs:latest
+    container_name: nfs_server
+    privileged: true
+    environment:
+      - SHARED_DIRECTORY=/exports
+      - PERMITTED=192.168.56.0/24
+      - READ_ONLY=true
+      - SYNC=true
+    volumes:
+      - /opt/nfs/share:/exports
+    network_mode: host
+    restart: unless-stopped
